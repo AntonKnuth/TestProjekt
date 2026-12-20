@@ -25,11 +25,9 @@ jobs:
           node-version: '26'
       - name: Build and Test with Maven
         run: mvn -B package --file pom.xml
-      - name: Change to frontend
-        run: cd ./src/main/webui
       - name: Install with npm
-        run: npm i
+        run: npm i --prefix /src/main/webui
       - name: Build with npm
-        run: npm build
+        run: npm build --prefix /src/main/webui
       - name: Test with npm
-        run: npm run test
+        run: npm run test --prefix /src/main/webui
