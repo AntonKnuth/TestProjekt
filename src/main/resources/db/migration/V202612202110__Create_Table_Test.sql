@@ -1,0 +1,4 @@
+CREATE TABLE Test (
+  ID bigint GENERATED ALWAYS AS IDENTITY,
+  COUNTER integer
+);
