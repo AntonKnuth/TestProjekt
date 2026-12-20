@@ -28,6 +28,6 @@ jobs:
       - name: Install with npm
         run: npm i --prefix ./src/main/webui
       - name: Build with npm
-        run: npm build --prefix ./src/main/webui
+        run: npm build
       - name: Test with npm
-        run: npm run test --prefix ./src/main/webui
+        run: npm run test
