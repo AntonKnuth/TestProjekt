@@ -26,8 +26,8 @@ jobs:
       - name: Build and Test with Maven
         run: mvn -B package --file pom.xml
       - name: Install with npm
-        run: npm i --prefix /src/main/webui
+        run: npm i --prefix ./src/main/webui
       - name: Build with npm
-        run: npm build --prefix /src/main/webui
+        run: npm build --prefix ./src/main/webui
       - name: Test with npm
-        run: npm run test --prefix /src/main/webui
+        run: npm run test --prefix ./src/main/webui
