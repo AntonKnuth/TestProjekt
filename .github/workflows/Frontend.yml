@@ -1,4 +1,4 @@
-name: Java CI with Maven
+name: Frontend - Node
 
 on:
   push:
@@ -13,20 +13,12 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
-      - name: Set up JDK 21
-        uses: actions/setup-java@v4
-        with:
-          java-version: '21'
-          distribution: 'temurin'
-          cache: maven
       - name: Set up Node 26
         uses: actions/setup-node@v4
         with:
           node-version: '26'
-      - name: Build and Test with Maven
-        run: mvn -B package --file pom.xml
       - name: Install with npm
-        run: npm i --prefix ./src/main/webui
+        run: npm ci --prefix ./src/main/webui
       - name: Build with npm
         run: npm run build --prefix ./src/main/webui
       - name: Test with npm
