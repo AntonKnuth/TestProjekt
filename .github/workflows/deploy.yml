@@ -24,3 +24,12 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '26'
+      - name: Build App
+        uses: mvn clean package
+      - name: Build Image
+        uses: podman run run -i --rm -p 8080:8080 quarkus/testprojekt-jvm .
+      - name: Artifact upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: deploy-artifact
+          path: ./
