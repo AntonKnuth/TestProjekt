@@ -27,7 +27,7 @@ jobs:
       - name: Build App
         uses: mvn -B package --file pom.xml
       - name: Build Image
-        uses: podman run run -i --rm -p 8080:8080 quarkus/testprojekt-jvm .
+        uses: podman build -f src/main/docker/Dockerfile.jvm -t quarkus/testprojekt-jvm .
       - name: Artifact upload
         uses: actions/upload-artifact@v4
         with:
